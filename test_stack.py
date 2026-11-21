@@ -1,9 +1,11 @@
+
 import pytest
 
 from stack import Stack, StackEmptyError
 
-def test_push_and_pop():
-    stack = Stack()
+
+def test_push_and_pop() -> None:
+    stack: Stack[int] = Stack()
 
     stack.push(10)
     stack.push(20)
@@ -11,15 +13,17 @@ def test_push_and_pop():
     assert stack.pop() == 20
     assert stack.pop() == 10
 
-def test_peek():
-    stack = Stack()
+
+def test_peek() -> None:
+    stack: Stack[int] = Stack()
     stack.push(50)
 
     assert stack.peek() == 50
-    assert stack.peek() == 50  # Peek doesn't remove the item
+    assert stack.peek() == 50
 
-def test_is_empty():
-    stack = Stack()
+
+def test_is_empty() -> None:
+    stack: Stack[int] = Stack()
 
     assert stack.is_empty() is True
 
@@ -27,14 +31,16 @@ def test_is_empty():
 
     assert stack.is_empty() is False
 
-def test_pop_empty_stack():
-    stack = Stack()
+
+def test_pop_empty_stack() -> None:
+    stack: Stack[int] = Stack()
 
     with pytest.raises(StackEmptyError):
         stack.pop()
 
-def test_peek_empty_stack():
-    stack = Stack()
+
+def test_peek_empty_stack() -> None:
+    stack: Stack[int] = Stack()
 
     with pytest.raises(StackEmptyError):
-        stack.peek()           
+        stack.peek()

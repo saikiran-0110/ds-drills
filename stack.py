@@ -1,24 +1,31 @@
+
+from typing import Generic, TypeVar
+
+T = TypeVar("T")
+
+
 class StackEmptyError(Exception):
-    """Raised when trying to remove or inspect an item from an empty stack."""
+    """Raised when accessing an empty stack."""
 
-class Stack:
+
+class Stack(Generic[T]):
     def __init__(self) -> None:
-        self.items: list[int] = []
+        self._items: list[T] = []
 
-    def push(self, item: int) -> None:
-        self.items.append(item)
+    def push(self, item: T) -> None:
+        self._items.append(item)
 
-    def pop(self) -> int:
+    def pop(self) -> T:
         if self.is_empty():
             raise StackEmptyError("Cannot pop from an empty stack")
 
-        return self.items.pop()
+        return self._items.pop()
 
-    def peek(self) -> int:
+    def peek(self) -> T:
         if self.is_empty():
             raise StackEmptyError("Cannot peek at an empty stack")
 
-        return self.items[-1]
+        return self._items[-1]
 
     def is_empty(self) -> bool:
-        return len(self.items) == 0          
+        return len(self._items) == 0
