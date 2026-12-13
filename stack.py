@@ -17,7 +17,7 @@ class Stack(Generic[T]):
 
     def pop(self) -> T:
         if self.is_empty():
-            raise StackEmptyError("Nothing to pop")
+            raise StackEmptyError("Stack is empty")
 
         return self._items.pop()
 
