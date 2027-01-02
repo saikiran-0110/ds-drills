@@ -3,6 +3,8 @@ from contextlib import closing
 
 from fastapi import FastAPI, HTTPException
 
+from pydantic import BaseModel, Field
+
 app = FastAPI()
 DB_PATH = "jobs.db"
 
@@ -34,3 +36,19 @@ def get_company(company_id: int) -> dict[str, object]:
     if row is None:
         raise HTTPException(status_code=404, detail="Company not found")
     return dict(row)
+
+class CompanyIn(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    city: str | None = None
+
+
+@app.post("/companies", status_code=201)
+def create_company(company: CompanyIn) -> dict[str, object]:
+    with closing(get_connection()) as conn:
+        cursor = conn.execute(
+            "INSERT INTO companies (name, city) VALUES (?, ?)",
+            (company.name, company.city),
+        )
+        conn.commit()
+        new_id = cursor.lastrowid
+    return {"id": new_id, "name": company.name, "city": company.city}
