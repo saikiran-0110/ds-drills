@@ -46,3 +46,20 @@ def test_company_not_found(client: TestClient) -> None:
 
 def test_invalid_id(client: TestClient) -> None:
     assert client.get("/companies/abc").status_code == 422
+
+
+def test_create_company(client: TestClient) -> None:
+    response = client.post("/companies", json={"name": "Test Co", "city": "York"})
+    assert response.status_code == 201
+    new_id = response.json()["id"]
+    assert client.get(f"/companies/{new_id}").status_code == 200
+
+
+def test_create_company_missing_name(client: TestClient) -> None:
+    response = client.post("/companies", json={"city": "York"})
+    assert response.status_code == 422
+
+
+def test_create_company_empty_name(client: TestClient) -> None:
+    response = client.post("/companies", json={"name": "", "city": "York"})
+    assert response.status_code == 422
